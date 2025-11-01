@@ -1,0 +1,87 @@
+Agentic AI Chatbot Development – Tooling & Layer Overview
+
+1. Scope & Assumptions
+- Excluded: Cloud infrastructure & hardware optimization for now.
+  - Fine-tuning is deprioritized — industry trends show model providers are moving away from open fine-tuning access.
+  - Will only consider fine-tuning if cost scaling becomes critical.
+- Included: Code-level layers for agentic AI systems — focusing on prompting, AI frameworks, and evaluation.
+
+2. Layered Architecture
+
+A. Prompting Layer
+Purpose: Define, validate, and enforce the structure and semantics of messages between components/agents.
+
+Tool | Function | Notes
+-----|----------|------
+Pydantic | Type validation (compile-time or runtime). | Only major option for strict schema/type enforcement.
+Outlines | Enforces output to match structured formats (e.g., JSON). | Pure structural enforcement, no control flow.
+Guidance | Combines structure with control flow in prompts (via embedded DSL). | Adds flexibility for expressive prompts; rarely essential in practice.
+
+Key Insight:
+Think of this layer as the “message-passing protocol” for agents — defines what and how data flows between steps.
+
+B. AI Framework Layer
+Purpose: Orchestrate agents and workflows.
+
+Two main paradigms:
+1. Agent-as-primitive
+   - Predetermined workflows: Fixed sequence before execution.
+     - Example: CrewAI, Bedrock Agent.
+   - Emergent workflows: Agents interact dynamically to self-organize tasks.
+     - Example: AutoGen.
+
+2. Pipeline-as-primitive
+   - LangChain: Linear flows only.
+   - LangGraph: Supports branches & loops (graph-based execution).
+   - DSPy: Declarative pipelines — specifies desired output and lets the system optimize prompt/flow. Combines prompting + framework concepts.
+
+C. Evaluation Layer
+Purpose: Determine whether an output is correct or valuable.
+
+Tool | Role | Notes
+-----|------|------
+LangSmith / LangFuse | Monitoring, logging, basic evaluation harness. | LangSmith = hosted (paid); LangFuse = self-hosted alternative.
+Braintrust | Opinionated evaluation workflows (experiments, A/B comparisons, longer-term tracking). | Integrates with LangSmith; practical, but had implementation issues in our team.
+Pi Labs | Evaluation UI for setup & test management. Proposes a low-variance “model-as-judge” alternative to LLM-as-judge. | Claims industry standard potential; backed by Google.
+
+Evaluator Types:
+- Deterministic: Programmatic checks (fixed scores).
+- Non-deterministic: LLM or model judges (variable scores).
+- Pi Labs Approach: Hierarchical evaluators — more deterministic as tasks are broken down into smaller components.
+
+D. Optimization & Feedback Loop
+Purpose: Improve performance after evaluation.
+
+Focus | Tool | Notes
+------|------|------
+Agent behavior optimization | OpenPipe | Adjusts scoring/decision-making.
+Prompt/input structure optimization | Braintrust Loop | Paid product; iteratively refines prompt structure.
+
+3. Strategic Direction
+- Immediate focus: Build the prompting, AI framework, and evaluation layers to be modular and interchangeable.
+- Deferred focus: Context engineering (strategies for AI-to-AI reasoning and planning). Will be tackled incrementally as workflows mature.
+- Cost strategy: Start with open-source or unpaid tiers → graduate to paid services once ROI is proven.
+
+4. High-Level Tool Map
+Prompting: Pydantic, Outlines, Guidance
+AI Framework:
+  - Agent-as-primitive: CrewAI, BedrockAgent, AutoGen
+  - Pipeline-as-primitive: LangChain, LangGraph, DSPy
+Evaluation: LangSmith, LangFuse, Braintrust, Pi Labs
+Optimization: OpenPipe, BraintrustLoop
+5. High-Level Tool Map
+
+Prompting Layer:
+- Pydantic
+- Outlines
+- Guidance
+
+AI Framework Layer:
+- Agent-as-primitive: CrewAI, Bedrock Agent, AutoGen
+- Pipeline-as-primitive: LangChain, LangGraph, DSPy
+
+Evaluation Layer:
+- LangSmith, LangFuse, Braintrust, Pi Labs
+
+Optimization & Feedback:
+- OpenPipe, Braintrust Loop

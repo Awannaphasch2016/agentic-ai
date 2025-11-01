@@ -1,0 +1,37 @@
+Partner Brief – Model Selection and Cost Boundaries for Product Q&A Chatbot
+
+For the task we’re targeting — answering simple, factual product questions from documents — I first looked at how “intelligent” the model needs to be to solve it reliably.
+
+Equivalent Intelligence Models for This Task:
+- Claude: Claude 3.5 Haiku
+- GPT: GPT-5 Mini
+- Other families (e.g., Llama, Cohere, Titan) also have models in the same tier, but we’ll use Haiku and GPT-5 Mini as examples for cost comparison.
+
+Why use these as benchmarks?
+- They’re fast enough to meet our latency goal (p50 ≤ 1.5 s at peak).
+- They have the reasoning ability needed for this type of retrieval Q&A — no overpaying for extra intelligence we don’t need.
+- This lets us bound our cost range:
+  - Upper bound: Claude 3.5 Haiku pricing
+  - Lower bound: GPT-5 Mini pricing
+
+Assumptions:
+- Prompt size: ~1,500 input tokens + ~300 output tokens per query
+- Usage: 5 queries/day/user, 30 days/month
+- Peak RPS (requests per second) to maintain p50 ≤ 1.5 s:
+  - Tier 2 (100 users): ~1 RPS peak
+  - Tier 3 (1,000 users): ~10 RPS peak
+
+Cost per Query:
+- Claude 3.5 Haiku: ≈ $0.003
+- GPT-5 Mini: ≈ $0.001
+
+Estimated Monthly Cost:
+Tier | Users | Peak RPS | Claude 3.5 Haiku (upper bound) | GPT-5 Mini (lower bound)
+-----|-------|----------|--------------------------------|--------------------------
+2    | 100   | 1        | ~$50–55                        | ~$20–25
+3    | 1,000 | 10       | ~$520–575                      | ~$220–275
+
+Takeaway:
+- Both models meet accuracy and latency targets for this workload.
+- GPT-5 Mini can cut cost by ~60% compared to Haiku, with only a small latency increase (~+0.2–0.3 s p50 in same-region setup).
+- Using Haiku as the upper bound and GPT-5 Mini as the lower bound gives us a clear range for budgeting and scaling decisions.

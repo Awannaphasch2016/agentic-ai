@@ -1,0 +1,32 @@
+Setting a Marker for Model Intelligence Level – Strategy Summary (as of August 2025)
+
+Purpose:
+To define and track the “intelligence level” a model must have for a specific task, enabling consistent performance over time and allowing cost optimization as model prices drop.
+
+---
+1. Benchmark Test
+- Create a task-specific evaluation benchmark (accuracy, factuality, safety, latency).
+- Use real examples from your use case to measure models' suitability.
+- Example: For a Q&A chatbot, test with real-world product questions and measure correctness.
+
+2. Capability Tier Mapping
+- Define capability tiers (e.g., Tier 1 = Basic Extractor, Tier 2 = Context-Aware, Tier 3 = Reasoning Retriever).
+- Assign each task to the lowest tier that meets your business needs.
+- This ensures you only pay for the intelligence you need.
+
+3. Anchor Model Cost
+- Pick one model today that meets the capability tier and set its cost as your “cost ceiling” for that tier.
+- Example: GPT-5 Mini pricing today becomes the reference budget for Tier 2 tasks.
+- This acts as an upper bound for budgeting, knowing cheaper options may appear later.
+
+4. Quarterly Benchmark
+- Re-run your benchmark every 3–4 months to check if cheaper or faster models now meet the intelligence requirement.
+- This allows swapping models without lowering quality standards.
+
+5. Document Intelligence Definition
+- Write down your capability tier definitions, benchmark criteria, and accuracy thresholds.
+- Ensures future teams can replicate your reasoning and maintain consistent service quality even if models change.
+
+---
+Key Benefit:
+This method lets you “lock in” a required intelligence level for a task, pay no more than necessary today, and seamlessly upgrade or downgrade models as the market changes—without sacrificing performance.

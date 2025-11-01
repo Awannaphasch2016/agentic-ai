@@ -1,0 +1,90 @@
+Layered RAG / OLM Pipeline (Reusable Mental Model)
+
+This document outlines a reusable, swappable pipeline for
+Retrieval-Augmented Generation (RAG) and related OLM (Open Language
+Model) workflows. Each stage can be composed with different tools,
+allowing cost/performance tradeoffs and architectural clarity.
+
+------------------------------------------------------------------------
+
+1) Ingest & Govern
+
+-   What: Acquire documents, enforce access rules, version control, and
+    PII handling.
+-   Why: Security, governance, and reproducibility.
+-   Swap space: Connectors, ETL tools, deduplication, ACLs.
+
+2) Parse → Normalize → Chunk
+
+-   What: OCR, structure detection (sections, tables), clean and split
+    into chunks with metadata.
+-   Why: Good chunks improve recall and reduce context costs.
+-   Swap space: Heuristic vs ML-based parsers, chunk sizes/overlap,
+    metadata schema.
+
+3) Indexing
+
+-   What: Build BM25 keyword index, vector index, or hybrid index; store
+    metadata.
+-   Why: Enables efficient candidate retrieval.
+-   Swap space: OpenSearch, FAISS, pgvector, LanceDB, Pinecone, Milvus.
+
+4) Query Planning / Reformulation
+
+-   What: Decompose, expand, or rewrite queries; multi-hop planning.
+-   Why: Complex queries often require plan-level reasoning before
+    retrieval.
+-   Swap space: Declarative planners (DocETL), imperative routers
+    (LlamaIndex), DSPy signatures.
+
+5) Candidate Retrieval
+
+-   What: Pull top-K candidates via keyword/dense/hybrid retrievers,
+    SQL, graph, or APIs.
+-   Why: Breadth before depth.
+-   Swap space: Retriever types, semantic/time filters.
+
+6) Rerank / Filter
+
+-   What: Cross-encoder or LLM reranker to reorder candidates; enforce
+    policies (e.g., recency).
+-   Why: Improves precision and reduces hallucinations.
+-   Swap space: BGE, Cohere, ColBERT, Contextual AI rerankers.
+
+7) Iterative Retrieval Loop (Optional)
+
+-   What: Reformulate and re-retrieve when gaps remain.
+-   Why: Necessary for multi-hop or sparse evidence queries.
+-   Swap space: Loop strategies, stopping rules, confidence thresholds.
+
+8) Grounded Generation / Synthesis
+
+-   What: Compose answer grounded in retrieved evidence, with citations.
+-   Why: Faithfulness and trust.
+-   Swap space: Model choice, prompting, schema-enforced output.
+
+9) Post-Processing
+
+-   What: Validation (claim vs evidence), redaction, formatting (tables,
+    charts).
+-   Why: Production polish, compliance, safety.
+-   Swap space: Rule-based vs LLM validators, strict vs tolerant checks.
+
+10) Evaluation, Telemetry & Feedback
+
+-   What: Faithfulness, relevance, instruction-following, latency, cost
+    tracking.
+-   Why: Enables continuous improvement and regression prevention.
+-   Swap space: LMUnit, custom evals, offline datasets, human review.
+
+------------------------------------------------------------------------
+
+Notes
+
+-   The “search → rerank → generate” spine maps to steps 5 → 6 → 8, but
+    planning (4), iteration (7), and eval (10) are critical for
+    production.
+-   Tools can be slotted per stage: DocETL excels at (4),
+    LlamaIndex/Haystack at (3–5), Contextual AI at (6, 8, 10).
+-   Design interfaces at key layers (retriever, reranker, generator,
+    validator) so you can swap implementations easily.

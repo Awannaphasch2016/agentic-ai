@@ -1,0 +1,28 @@
+Capability Levels for Retrieval-Based Q&A Tasks (as of August 2025)
+
+Tier 1 – Basic Extractor
+- Capability: Finds exact spans in source documents and rephrases simply; minimal reasoning.
+- Typical Use: Fact lookup in well-structured docs (tables, bullet lists, clear headings).
+- Accuracy Expectation: ~80–88% correctness.
+- Example Models:
+  - Claude Haiku 3.5
+  - GPT-5 Nano / GPT-5 Mini
+  - Llama-3 8B
+
+Tier 2 – Context-Aware Retriever
+- Capability: Merges information from multiple chunks, resolves coreferences, handles some messy formatting.
+- Typical Use: Summarizing across sections, joining data from multiple sources.
+- Accuracy Expectation: ~88–94% correctness.
+- Example Models:
+  - Claude Haiku 3.5 / Claude Sonnet 4
+  - GPT-5 Mini / GPT-5 Base
+  - Llama-3 70B
+
+Tier 3 – Reasoning Retriever
+- Capability: Integrates information across documents, infers missing links, and sanity-checks outputs.
+- Typical Use: When documents are incomplete, contradictory, or require inference to answer.
+- Accuracy Expectation: ~94%+ correctness.
+- Example Models:
+  - Claude Sonnet 4 / Claude Opus 4.1
+  - GPT-5 Base
+  - Fine-tuned Llama-3 70B

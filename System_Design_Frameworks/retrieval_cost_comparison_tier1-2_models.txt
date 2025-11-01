@@ -1,0 +1,13 @@
+Retrieval Task Model Cost Comparison – Tier 1–2 Equivalents
+Assumptions: 1,500 input + 300 output tokens per query, 5 queries/day/user, 30 days/month, 100 users.
+
+Model                     Cap. Tier  Cost/query($)   Monthly Cost@100 users($)
+------------------------------------------------------------------------------
+Claude 3.5 Haiku          Tier 1–2   0.002100        31.50                    
+GPT-5 Mini                Tier 1–2   0.000975        14.62                    
+Llama 3.2 1B              Tier 1     0.000240        3.60                     
+Llama 3.2 11B             Tier 1–2   0.000720        10.80                    
+Cohere Command-Light      Tier 1–2   0.000900        13.50                    
+Llama 2 Chat 13B          Tier 2     0.002250        33.75                    
+Titan Text Express        Tier 1–2   0.002600        39.00                    
+Llama 2 Chat 70B          Tier 2+    0.004100        61.50                    

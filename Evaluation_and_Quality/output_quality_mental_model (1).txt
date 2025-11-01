@@ -1,0 +1,32 @@
+Output Quality Mental Model (Template)
+
+1. Layers (what to check, in order)
+1. Structure → Is the output well-formed? (schema, JSON, label set)
+2. Compliance → Does it follow required format/policy? (brevity, no banned tokens)
+3. Task Correctness → Is the answer right? (accuracy, EM, F1)
+4. Reasoning Quality → Is the explanation good? (clarity, coverage, specificity, alignment, minimality, consistency)
+5. Faithfulness → Is it grounded? (citations, overlap with evidence, no hallucination)
+6. Stability → Is it robust? (paraphrase test, flip test, minimality test)
+7. QoS → Ops metrics (latency, cost, determinism)
+
+2. Levers (how we control)
+- Gates = hard pass/fail (e.g., valid JSON, correct label).
+- Scores = soft evaluations (0–1 rubric for clarity, faithfulness, stability).
+- Constraints = enforce during decoding (grammar/FSM, JSON schema).
+
+3. Composites (how we combine)
+- Weighted blend → combine dimensions into one score (tunable weights).
+- Lexicographic → strict priority order (e.g., correctness > grounding > reasoning > style).
+
+4. Optimizations (how we improve)
+- Prompt/Program tuning → Optimizers like DSPy’s MIPRO learn instructions/examples to maximize your metric.
+- Constrained decoding → enforce structure and validity at generation time (FSM, Outlines, LMQL).
+- Evaluation loops → rerank, regenerate, or reject based on gates/scores.
+- Stress tests → perturb inputs (flip, paraphrase, ablate) to reveal weaknesses and adjust training or prompting.
+
+---
+TL;DR
+- Layers = what to check.
+- Levers = how to enforce or score.
+- Composites = how to decide good vs bad.
+- Optimizations = how to get better over time.

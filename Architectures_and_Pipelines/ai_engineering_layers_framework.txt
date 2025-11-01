@@ -1,0 +1,58 @@
+AI Engineering: Layered Abstractions (Mental Framework)
+
+Layer 1 — LLM Operating System (LLM-OS)
+- Base orchestration that makes working with models feel like working with an OS.
+- Provides APIs, scheduling, memory, permissions, and tool access.
+- Anchors raw models in a standard environment.
+
+Layer 2 — LLM Software Development Lifecycle (LLM-SDLC)
+- Process discipline for building with LLMs.
+- Includes versioning, testing, evaluation, continuous integration, monitoring.
+- Makes AI engineering repeatable and maintainable.
+
+Layer 3 — Agent Abstractions (Building Effective Agents)
+- Application layer: reasoning, memory, and tool orchestration.
+- Agents as the standard way humans + software interact with LLMs.
+- Defines how humans and AI cooperate.
+
+Layer 4 — Programming Paradigms for LLMs
+- Declarative (schema/signature-based), functional (generate/join/select), constrained decoding.
+- Equivalent to imperative vs functional vs declarative in classical programming.
+- Formalizes how to express intent to LLMs beyond “prompting.”
+
+Layer 5 — Runtime & Execution Model
+- The engine that executes LLM programs efficiently.
+- Concepts: KV cache reuse, structured decoding, batching, scheduling, parallelism.
+- Like a VM or distributed runtime for LLM execution.
+
+Layer 6 — Data Engineering for LLMs (ETL-style)
+- Data layer: extracting, transforming, and loading knowledge for LLMs.
+- Treats documents, APIs, and KBs with ETL as the default paradigm.
+- Ensures structured, reliable data feeds models.
+
+Layer 7 — Distributed Infrastructure for LLMs
+- Scaling layer: distributed inference, hardware-agnostic serving, peer-to-peer runtimes.
+- Anchored in parallels to MapReduce, Spark, MPI.
+- Makes LLM access scalable and democratized.
+
+Layer 8 — AI Engineering Impact
+- Outer layer of value: measures ROI, trust, productivity gains.
+- Metrics: accuracy, robustness, usability, business outcomes.
+- Ensures AI engineering is impact-driven, not just technically sound.
+
+---
+Summary mental model:
+
+[ Layer 8 ]  AI Engineering Impact
+[ Layer 7 ]  Distributed Infra (scaling, collaboration)
+[ Layer 6 ]  Data ETL for LLMs
+[ Layer 5 ]  Runtime Execution
+[ Layer 4 ]  Programming Paradigms
+[ Layer 3 ]  Agent Abstractions
+[ Layer 2 ]  LLM-SDLC (process discipline)
+[ Layer 1 ]  LLM-OS (system foundation)
+
+Layers = what to check/define.
+Levers = how to enforce (gates, scores, constraints).
+Composites = how to combine priorities (weighted vs lexicographic).
+Optimizations = how to improve (prompt tuning, constrained decoding, eval loops, stress tests).
